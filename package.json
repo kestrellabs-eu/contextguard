@@ -1,0 +1,127 @@
+{
+  "name": "contextguard",
+  "displayName": "ContextGuard — AI Token Counter, Bloat Map & MCP Secret Linter",
+  "description": "100% local AI context window guard for VS Code, Cursor, and Windsurf. Live token counter, .cursorignore/.claudeignore generator, workspace bloat map, MCP/secret-leak linter, and git-diff cost estimator.",
+  "version": "0.1.0",
+  "publisher": "kestrel-labs",
+  "icon": "media/icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kestrel-labs/contextguard"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "cursor",
+    "claude",
+    "windsurf",
+    "tokens",
+    "context-window",
+    "cursorignore",
+    "claudeignore",
+    "mcp",
+    "secrets",
+    "ai"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "contextguard.generateIgnoreFiles",
+        "title": "Generate Ignore Files (.cursorignore / .claudeignore)",
+        "category": "ContextGuard"
+      },
+      {
+        "command": "contextguard.openBloatMap",
+        "title": "Open Context Bloat Map",
+        "category": "ContextGuard"
+      },
+      {
+        "command": "contextguard.scanMcpAndSecrets",
+        "title": "Scan MCP & Secrets",
+        "category": "ContextGuard"
+      },
+      {
+        "command": "contextguard.estimateGitDiffCost",
+        "title": "Estimate Git Diff Cost",
+        "category": "ContextGuard"
+      },
+      {
+        "command": "contextguard.activateLicense",
+        "title": "Activate Pro License",
+        "category": "ContextGuard"
+      },
+      {
+        "command": "contextguard.deactivateLicense",
+        "title": "Deactivate Pro License",
+        "category": "ContextGuard"
+      }
+    ],
+    "configuration": {
+      "title": "ContextGuard",
+      "properties": {
+        "contextguard.warningThresholdTokens": {
+          "type": "number",
+          "default": 8000,
+          "minimum": 500,
+          "description": "Highlight the status-bar token counter with a warning when the active file exceeds this token count."
+        },
+        "contextguard.contextWindowTokens": {
+          "type": "number",
+          "default": 200000,
+          "minimum": 8000,
+          "description": "Reference AI context window size (in tokens) used for percentage calculations in tooltips and reports."
+        },
+        "contextguard.largeFileThresholdKB": {
+          "type": "number",
+          "default": 200,
+          "minimum": 10,
+          "description": "File size threshold in KB above which .json, .csv, and .sql files are flagged as context hogs by the ignore generator."
+        },
+        "contextguard.autoScanMcpAndSecrets": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically lint MCP configs and .env/JSON files for exposed secrets and broad filesystem roots on open and save (Pro)."
+        },
+        "contextguard.licenseEndpoint": {
+          "type": "string",
+          "default": "https://api.polar.sh/v1/customer-portal/license-keys/validate",
+          "description": "Polar.sh or Cloudflare Worker endpoint used to validate ContextGuard Pro license keys."
+        },
+        "contextguard.polarOrganizationId": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Polar.sh organization ID sent when validating directly against Polar.sh."
+        },
+        "contextguard.checkoutUrl": {
+          "type": "string",
+          "default": "https://buy.polar.sh/polar_cl_PLACEHOLDER_PERSONAL",
+          "description": "Checkout URL opened when upgrading to ContextGuard Pro."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "bundle": "node esbuild.mjs",
+    "build": "npm run typecheck && npm run bundle",
+    "watch": "node esbuild.mjs --watch",
+    "package": "npx vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  }
+}
