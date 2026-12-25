@@ -23,6 +23,22 @@ const BLOAT_DIRS = new Set<string>([
 	'.turbo',
 ]);
 
+const SKIP_GENERATED_DIRS = new Set<string>([
+	'__snapshots__',
+	'__generated__',
+	'generated',
+	'openapi-client',
+]);
+
+const DEFAULT_COMMUNITY_PATTERNS: readonly string[] = [
+	'*.snap',
+	'__snapshots__/',
+	'**/__generated__/',
+	'generated/',
+	'openapi-client/',
+	'*.generated.ts',
+];
+
 const LOCKFILES = new Set<string>([
 	'package-lock.json',
 	'pnpm-lock.yaml',
@@ -105,6 +121,10 @@ async function scanWorkspaceForBloatPatterns(
 					// Cap traversal inside known huge/bloat directories
 					continue;
 				}
+				if (SKIP_GENERATED_DIRS.has(name)) {
+					// Already covered by DEFAULT_COMMUNITY_PATTERNS; skip deep traversal
+					continue;
+				}
 				await walk(fullPath, relPosix);
 				continue;
 			}
@@ -148,11 +168,14 @@ async function scanWorkspaceForBloatPatterns(
 
 	await walk(workspaceRoot, '');
 
-	return [
-		...Array.from(detectedDirs).sort(),
-		...Array.from(detectedFilesAndGlobs).sort(),
-		...Array.from(detectedLargeDataFiles).sort(),
-	];
+	return Array.from(
+		new Set<string>([
+			...DEFAULT_COMMUNITY_PATTERNS,
+			...Array.from(detectedDirs).sort(),
+			...Array.from(detectedFilesAndGlobs).sort(),
+			...Array.from(detectedLargeDataFiles).sort(),
+		])
+	);
 }
 
 function buildManagedBlock(patterns: readonly string[]): string {

@@ -2,7 +2,7 @@
   "name": "contextguard",
   "displayName": "ContextGuard — AI Token Counter, Bloat Map & MCP Secret Linter",
   "description": "100% local AI context window guard for VS Code, Cursor, and Windsurf. Live token counter, .cursorignore/.claudeignore generator, workspace bloat map, MCP/secret-leak linter, and git-diff cost estimator.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "kestrel-labs",
   "icon": "media/icon.png",
   "license": "MIT",
@@ -105,13 +105,13 @@
         },
         "contextguard.checkoutUrl": {
           "type": "string",
-          "default": "https://buy.polar.sh/polar_cl_HNlxwh1uzMAdJjHTDsN77GW0z0tozyGeCmly14MEbXe",
-          "description": "Personal Pro (€19) checkout URL opened when upgrading to ContextGuard Pro."
+          "default": "https://contextguard.pages.dev/#pro-waitlist",
+          "description": "URL opened when upgrading to ContextGuard Pro (Early Access waitlist or checkout)."
         },
         "contextguard.teamCheckoutUrl": {
           "type": "string",
-          "default": "https://buy.polar.sh/polar_cl_ofk5Adfgza8fGQQeha7uTv8nha7lasGSD6jnl4Y6jcB",
-          "description": "Team Pro (€39) checkout URL opened when upgrading to ContextGuard Pro Team."
+          "default": "https://contextguard.pages.dev/#pro-waitlist",
+          "description": "URL opened when upgrading to ContextGuard Pro Team (Early Access waitlist or checkout)."
         }
       }
     }

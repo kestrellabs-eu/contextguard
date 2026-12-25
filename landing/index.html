@@ -32,7 +32,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="https://github.com/kestrellabs-eu/contextguard/releases/latest" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+        <a href="https://open-vsx.org/extension/kestrel-labs/contextguard" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
           Install Free
         </a>
       </div>
@@ -46,7 +46,7 @@
         <div class="hero-copy">
           <div class="eyebrow">
             <span class="dot-pulse" aria-hidden="true"></span>
-            VS Code &middot; Cursor &middot; Windsurf &middot; 100% Local
+            v0.1.2 Live on Open VSX &middot; Cursor &middot; Windsurf &middot; VS Code
           </div>
           <h1>Stop burning AI context windows — and leaking MCP keys.</h1>
           <p class="hero-sub">
@@ -55,13 +55,19 @@
             git-diff cost estimator. Zero telemetry. &euro;0 LLM API cost.
           </p>
           <div class="hero-cta">
-            <a href="https://github.com/kestrellabs-eu/contextguard/releases/latest" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
-              Install Free Extension
+            <a href="https://open-vsx.org/extension/kestrel-labs/contextguard" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
+              Install Free on Open VSX (Cursor / Windsurf)
             </a>
-            <a href="#pricing" class="btn btn-secondary btn-lg">
-              Get Pro &mdash; &euro;19
+            <a href="#pro-waitlist" class="btn btn-secondary btn-lg">
+              Join Pro Early Access (30% Off)
             </a>
           </div>
+          <p class="hero-alt-install">
+            Using VS Code?
+            <a href="https://github.com/kestrellabs-eu/contextguard/releases/latest" class="link-inline" target="_blank" rel="noopener noreferrer">
+              Download .vsix (VS Code) &rarr;
+            </a>
+          </p>
           <p class="hero-meta">
             <span>MIT Licensed Core</span>
             <span aria-hidden="true">&middot;</span>
@@ -281,9 +287,19 @@
         <div class="section-head">
           <h2>Simple, one-time pricing</h2>
           <p>
-            No recurring SaaS tax. No per-token markup. Pay once via Polar.sh and keep your Pro
-            license forever.
+            No recurring SaaS tax. No per-token markup. Core is free forever &mdash; join Pro Early
+            Access to lock in 30% off your lifetime founder license.
           </p>
+        </div>
+
+        <div class="pricing-trust-wrap">
+          <div class="pricing-trust-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+            <span>Founder Early Access: Lock in 30% off (&euro;13 Personal / &euro;27 Team) &mdash; one-time lifetime license</span>
+          </div>
         </div>
 
         <div class="pricing-grid">
@@ -304,20 +320,24 @@
               <li>One-Click <code>.cursorignore</code> &amp; <code>.claudeignore</code> Generator</li>
               <li>100% local &mdash; zero telemetry</li>
             </ul>
-            <a href="https://github.com/kestrellabs-eu/contextguard/releases/latest" class="btn btn-secondary btn-block" target="_blank" rel="noopener noreferrer">
-              Install Free Extension
+            <a href="https://open-vsx.org/extension/kestrel-labs/contextguard" class="btn btn-secondary btn-block" target="_blank" rel="noopener noreferrer">
+              Install Free on Open VSX (Cursor / Windsurf)
+            </a>
+            <a href="https://github.com/kestrellabs-eu/contextguard/releases/latest" class="pricing-sublink" target="_blank" rel="noopener noreferrer">
+              Download .vsix (VS Code) &rarr;
             </a>
           </div>
 
           <!-- Pro Personal Tier -->
           <div class="pricing-card pricing-featured">
-            <div class="pricing-ribbon">Most Popular</div>
+            <div class="pricing-ribbon">30% Off Founder Price</div>
             <div class="pricing-header">
               <span class="badge badge-pro">PRO PERSONAL</span>
               <h3>Pro Personal</h3>
               <div class="price">
-                <span class="price-amount">&euro;19</span>
-                <span class="price-term">one-time</span>
+                <span class="price-old">&euro;19</span>
+                <span class="price-amount">&euro;13</span>
+                <span class="price-term">one-time &middot; founder price</span>
               </div>
               <p class="pricing-desc">Full visibility and MCP secret protection for solo builders.</p>
             </div>
@@ -328,18 +348,20 @@
               <li>Git-Diff Token Cost Estimator</li>
               <li>Lifetime personal license key</li>
             </ul>
-            <a href="https://buy.polar.sh/polar_cl_HNlxwh1uzMAdJjHTDsN77GW0z0tozyGeCmly14MEbXe" class="btn btn-primary btn-block" target="_blank" rel="noopener noreferrer">
-              Get Pro Personal &mdash; &euro;19
+            <a href="#pro-waitlist" class="btn btn-primary btn-block waitlist-jump" data-tier="personal">
+              Join Pro Early Access (&euro;13)
             </a>
+            <span class="pricing-checkout-note">Lock in 30% off &middot; No card required today</span>
           </div>
 
           <!-- Pro Team Tier -->
-          <div class="pricing-card">
+          <div class="pricing-card pricing-team">
             <div class="pricing-header">
               <span class="badge badge-pro">PRO TEAM</span>
               <h3>Pro Team</h3>
               <div class="price">
-                <span class="price-amount">&euro;39</span>
+                <span class="price-old">&euro;39</span>
+                <span class="price-amount">&euro;27</span>
                 <span class="price-term">one-time &middot; up to 10 seats</span>
               </div>
               <p class="pricing-desc">Protect your entire engineering squad from context bloat and key leaks.</p>
@@ -348,12 +370,53 @@
               <li>Everything in Pro Personal</li>
               <li>Team license key (up to 10 seats)</li>
               <li>Priority updates &amp; rule packs</li>
-              <li>Commercial &amp; team invoice via Polar.sh</li>
+              <li>Commercial &amp; EU VAT invoice included</li>
             </ul>
-            <a href="https://buy.polar.sh/polar_cl_ofk5Adfgza8fGQQeha7uTv8nha7lasGSD6jnl4Y6jcB" class="btn btn-secondary btn-block" target="_blank" rel="noopener noreferrer">
-              Get Pro Team &mdash; &euro;39
+            <a href="#pro-waitlist" class="btn btn-pro-team btn-block waitlist-jump" data-tier="team">
+              Join Team Early Access (&euro;27)
             </a>
+            <span class="pricing-checkout-note">Lock in 30% off &middot; Priority onboarding</span>
           </div>
+        </div>
+
+        <!-- Pro Early-Access Waitlist Form -->
+        <div id="pro-waitlist" class="waitlist-card">
+          <div class="waitlist-head">
+            <span class="badge badge-pro">PRO EARLY ACCESS &middot; 30% OFF</span>
+            <h3>Reserve your ContextGuard Pro Founder Price</h3>
+            <p>
+              Pro checkout is opening shortly. Drop your email to get your private 30% off founder
+              code the moment licenses go live &mdash; zero spam, one email only.
+            </p>
+          </div>
+          <form id="waitlist-form" class="waitlist-form" novalidate>
+            <div class="waitlist-fields">
+              <div class="form-group">
+                <label for="waitlist-email">Work or personal email</label>
+                <input
+                  id="waitlist-email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="you@company.com"
+                />
+              </div>
+              <div class="form-group">
+                <label for="waitlist-tier">Select license tier</label>
+                <select id="waitlist-tier" name="tier">
+                  <option value="personal">Personal Pro (&euro;19 &rarr; &euro;13 Founder Price)</option>
+                  <option value="team">Team Pro (&euro;39 &rarr; &euro;27 Founder Price)</option>
+                </select>
+              </div>
+              <div class="form-group form-group-submit">
+                <button type="submit" id="waitlist-submit" class="btn btn-primary btn-lg btn-block">
+                  Claim 30% Off Early Access
+                </button>
+              </div>
+            </div>
+            <div id="waitlist-status" class="waitlist-status" role="status" aria-live="polite" hidden></div>
+          </form>
         </div>
       </div>
     </section>
@@ -425,10 +488,10 @@
           <details class="faq-item">
             <summary>How does Pro licensing work?</summary>
             <p>
-              After a one-time checkout on Polar.sh (&euro;19 Personal or &euro;39 Team for up to 10
-              seats), you receive a license key immediately. Run
-              <code>ContextGuard: Activate Pro License</code> from the Command Palette, paste your
-              key, and Pro features unlock permanently in your IDE.
+              Pro licenses are a one-time purchase (&euro;19 Personal / &euro;39 Team for up to 10
+              seats &mdash; or 30% off via Founder Early Access). Once you have your license key,
+              run <code>ContextGuard: Activate Pro License</code> from the Command Palette, paste
+              your key, and Pro features unlock permanently in your IDE.
             </p>
           </details>
 
@@ -468,5 +531,83 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById('waitlist-form');
+      const emailInput = document.getElementById('waitlist-email');
+      const tierSelect = document.getElementById('waitlist-tier');
+      const submitBtn = document.getElementById('waitlist-submit');
+      const statusEl = document.getElementById('waitlist-status');
+
+      document.querySelectorAll('.waitlist-jump').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const tier = btn.getAttribute('data-tier');
+          if (tier && tierSelect) {
+            tierSelect.value = tier;
+          }
+          setTimeout(function () {
+            if (emailInput) emailInput.focus();
+          }, 250);
+        });
+      });
+
+      function setStatus(type, message) {
+        if (!statusEl) return;
+        statusEl.hidden = false;
+        statusEl.className = 'waitlist-status waitlist-status-' + type;
+        statusEl.textContent = message;
+      }
+
+      if (form) {
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const email = (emailInput ? emailInput.value : '').trim();
+          const tier = tierSelect ? tierSelect.value : 'personal';
+
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            setStatus('error', 'Please enter a valid email address.');
+            if (emailInput) emailInput.focus();
+            return;
+          }
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Reserving...';
+          }
+          setStatus('info', 'Submitting your early-access reservation...');
+
+          try {
+            const res = await fetch('https://kestrel-waitlist.kestrellabs-eu.workers.dev/waitlist', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                email: email,
+                product: 'contextguard',
+                tier: tier,
+                source: 'web'
+              })
+            });
+
+            if (!res.ok) {
+              throw new Error('HTTP ' + res.status);
+            }
+
+            const tierLabel = tier === 'team' ? 'Team Pro (€27 Founder Price)' : 'Personal Pro (€13 Founder Price)';
+            setStatus('success', "You're on the list! We've reserved your 30% off " + tierLabel + ' invite for ' + email + '.');
+            form.reset();
+            if (tierSelect) tierSelect.value = tier;
+          } catch (err) {
+            setStatus('error', 'Could not submit right now. Please try again in a moment.');
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Claim 30% Off Early Access';
+            }
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
