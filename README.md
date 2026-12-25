@@ -1,6 +1,6 @@
 # ContextGuard
 
-[![Editors](https://img.shields.io/badge/Editors-VS%20Code%20%7C%20Cursor%20%7C%20Windsurf-0b0f17?style=flat-square&logo=visualstudiocode)](https://marketplace.visualstudio.com/items?itemName=kestrel-labs.contextguard)
+[![Editors](https://img.shields.io/badge/Editors-VS%20Code%20%7C%20Cursor%20%7C%20Windsurf-0b0f17?style=flat-square&logo=visualstudiocode)](https://github.com/kestrellabs-eu/contextguard/releases/latest)
 [![Execution](https://img.shields.io/badge/Execution-100%25%20Local-10b981?style=flat-square)](#privacy-guarantee)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=flat-square)](./LICENSE)
 
@@ -22,8 +22,8 @@ ContextGuard (`kestrel-labs.contextguard`) is a lightweight, 100% local extensio
 | **Git-Diff Token Cost Estimator** | — | ✅ | ✅ |
 | **Team License Key & Priority Updates** | — | — | ✅ |
 
-- **Pro Personal (€19 one-time):** [Get License via Polar.sh](https://buy.polar.sh/polar_cl_PLACEHOLDER_PERSONAL)
-- **Pro Team (€39 one-time, up to 10 seats):** [Get Team License via Polar.sh](https://buy.polar.sh/polar_cl_PLACEHOLDER_TEAM)
+- **Pro Personal (€19 one-time):** [Get License via Polar.sh](https://buy.polar.sh/polar_cl_HNlxwh1uzMAdJjHTDsN77GW0z0tozyGeCmly14MEbXe)
+- **Pro Team (€39 one-time, up to 10 seats):** [Get Team License via Polar.sh](https://buy.polar.sh/polar_cl_ofk5Adfgza8fGQQeha7uTv8nha7lasGSD6jnl4Y6jcB)
 
 ---
 

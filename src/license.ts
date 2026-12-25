@@ -4,7 +4,9 @@ const SECRET_KEY_LICENSE = 'contextguard.proLicenseKey';
 const SECRET_KEY_META = 'contextguard.proLicenseMeta';
 
 const DEFAULT_LICENSE_ENDPOINT = 'https://api.polar.sh/v1/customer-portal/license-keys/validate';
-const DEFAULT_CHECKOUT_URL = 'https://polar.sh';
+const DEFAULT_POLAR_ORGANIZATION_ID = '96169c61-4b69-4583-9f90-03075e3ae642';
+const DEFAULT_CHECKOUT_URL_PERSONAL = 'https://buy.polar.sh/polar_cl_HNlxwh1uzMAdJjHTDsN77GW0z0tozyGeCmly14MEbXe';
+const DEFAULT_CHECKOUT_URL_TEAM = 'https://buy.polar.sh/polar_cl_ofk5Adfgza8fGQQeha7uTv8nha7lasGSD6jnl4Y6jcB';
 const VALIDATION_TIMEOUT_MS = 15_000;
 
 export interface LicenseInfo {
@@ -131,12 +133,13 @@ export class LicenseManager {
 		const key = input.trim();
 		const config = vscode.workspace.getConfiguration('contextguard');
 		const endpoint = (config.get<string>('licenseEndpoint') ?? '').trim() || DEFAULT_LICENSE_ENDPOINT;
-		const organizationId = (config.get<string>('polarOrganizationId') ?? '').trim();
+		const organizationId =
+			(config.get<string>('polarOrganizationId') ?? '').trim() || DEFAULT_POLAR_ORGANIZATION_ID;
 
-		const requestBody: Record<string, string> = { key };
-		if (organizationId.length > 0) {
-			requestBody.organization_id = organizationId;
-		}
+		const requestBody: Record<string, string> = {
+			key,
+			organization_id: organizationId,
+		};
 
 		const controller = new AbortController();
 		const timeout = setTimeout(() => controller.abort(), VALIDATION_TIMEOUT_MS);
@@ -216,17 +219,26 @@ export class LicenseManager {
 		const selection = await vscode.window.showInformationMessage(
 			`${featureName} is a ContextGuard Pro feature (€19 Personal / €39 Team).`,
 			'Activate License',
-			'Get Pro License'
+			'Get Personal (€19)',
+			'Get Team (€39)'
 		);
 
 		if (selection === 'Activate License') {
 			return this.activateLicenseInteractive();
 		}
 
-		if (selection === 'Get Pro License') {
+		if (selection === 'Get Personal (€19)') {
 			const config = vscode.workspace.getConfiguration('contextguard');
-			const checkoutUrl = (config.get<string>('checkoutUrl') ?? '').trim() || DEFAULT_CHECKOUT_URL;
+			const checkoutUrl =
+				(config.get<string>('checkoutUrl') ?? '').trim() || DEFAULT_CHECKOUT_URL_PERSONAL;
 			await vscode.env.openExternal(vscode.Uri.parse(checkoutUrl));
+		}
+
+		if (selection === 'Get Team (€39)') {
+			const config = vscode.workspace.getConfiguration('contextguard');
+			const teamCheckoutUrl =
+				(config.get<string>('teamCheckoutUrl') ?? '').trim() || DEFAULT_CHECKOUT_URL_TEAM;
+			await vscode.env.openExternal(vscode.Uri.parse(teamCheckoutUrl));
 		}
 
 		return false;
