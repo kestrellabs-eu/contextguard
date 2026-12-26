@@ -1,19 +1,22 @@
 import * as vscode from 'vscode';
+import { scheduleActivationTeaser } from './activationTeaser';
 import { openContextBloatMap } from './bloatMap';
 import { estimateGitDiffCost } from './gitDiffCost';
 import { generateIgnoreFiles } from './ignoreGenerator';
 import { LicenseManager } from './license';
 import { McpSecurityLinter } from './mcpSecurityLinter';
-import { TokenStatusBar } from './statusBar';
+import { openQuickMenu, TokenStatusBar } from './statusBar';
 
 export function activate(context: vscode.ExtensionContext): void {
   const licenseManager = new LicenseManager(context);
   const statusBar = new TokenStatusBar(context);
   const securityLinter = new McpSecurityLinter(licenseManager);
+  const activationTeaser = scheduleActivationTeaser(context);
 
   const disposables: vscode.Disposable[] = [
     statusBar,
     securityLinter,
+    activationTeaser,
     vscode.commands.registerCommand('contextguard.generateIgnoreFiles', async () => {
       await generateIgnoreFiles();
     }),
@@ -31,6 +34,12 @@ export function activate(context: vscode.ExtensionContext): void {
     }),
     vscode.commands.registerCommand('contextguard.deactivateLicense', async () => {
       await licenseManager.deactivateLicense();
+    }),
+    vscode.commands.registerCommand('contextguard.joinProWaitlist', async () => {
+      await licenseManager.joinProWaitlist();
+    }),
+    vscode.commands.registerCommand('contextguard.openQuickMenu', async () => {
+      await openQuickMenu();
     })
   ];
 

@@ -2,7 +2,7 @@
   "name": "contextguard",
   "displayName": "ContextGuard — AI Token Counter, Bloat Map & MCP Secret Linter",
   "description": "100% local AI context window guard for VS Code, Cursor, and Windsurf. Live token counter, .cursorignore/.claudeignore generator, workspace bloat map, MCP/secret-leak linter, and git-diff cost estimator.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "publisher": "kestrel-labs",
   "icon": "media/icon.png",
   "license": "MIT",
@@ -64,6 +64,16 @@
       {
         "command": "contextguard.deactivateLicense",
         "title": "Deactivate Pro License",
+        "category": "ContextGuard"
+      },
+      {
+        "command": "contextguard.joinProWaitlist",
+        "title": "Join Pro Early Access (30% Off)",
+        "category": "ContextGuard"
+      },
+      {
+        "command": "contextguard.openQuickMenu",
+        "title": "Open Quick Menu",
         "category": "ContextGuard"
       }
     ],

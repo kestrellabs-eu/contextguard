@@ -6,6 +6,8 @@ const SECRET_KEY_META = 'contextguard.proLicenseMeta';
 const DEFAULT_LICENSE_ENDPOINT = 'https://api.polar.sh/v1/customer-portal/license-keys/validate';
 const DEFAULT_POLAR_ORGANIZATION_ID = '96169c61-4b69-4583-9f90-03075e3ae642';
 const DEFAULT_WAITLIST_URL = 'https://contextguard.pages.dev/#pro-waitlist';
+const WAITLIST_API_ENDPOINT = 'https://kestrel-waitlist.kestrellabs-eu.workers.dev/waitlist';
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const VALIDATION_TIMEOUT_MS = 15_000;
 
 export interface LicenseInfo {
@@ -210,6 +212,124 @@ export class LicenseManager {
 		void vscode.window.showInformationMessage('ContextGuard Pro license has been deactivated on this device.');
 	}
 
+	async joinProWaitlist(): Promise<boolean> {
+		const tierPick = await vscode.window.showQuickPick(
+			[
+				{
+					label: 'Personal Pro — €13 Founder Price (30% off €19 one-time)',
+					description: 'Single developer, lifetime updates',
+					tier: 'personal-19' as const,
+				},
+				{
+					label: 'Team Pro — €27 Founder Price (30% off €39 one-time)',
+					description: 'Up to 5 seats, lifetime updates',
+					tier: 'team-39' as const,
+				},
+			],
+			{
+				title: 'ContextGuard Pro Early Access (30% Off)',
+				placeHolder: 'Choose your Pro Founder tier',
+				ignoreFocusOut: true,
+			}
+		);
+
+		if (!tierPick) {
+			return false;
+		}
+
+		const emailInput = await vscode.window.showInputBox({
+			title: 'ContextGuard Pro Early Access (30% Off)',
+			prompt: 'Enter your email for 30% Founder Discount Pro Early Access',
+			placeHolder: 'you@company.com',
+			ignoreFocusOut: true,
+			validateInput: (value) => {
+				const trimmed = value.trim();
+				if (!trimmed || !EMAIL_REGEX.test(trimmed)) {
+					return 'Please enter a valid email address.';
+				}
+				return undefined;
+			},
+		});
+
+		if (!emailInput) {
+			return false;
+		}
+
+		const email = emailInput.trim();
+		const controller = new AbortController();
+		const timeout = setTimeout(() => controller.abort(), VALIDATION_TIMEOUT_MS);
+
+		try {
+			const response = await fetch(WAITLIST_API_ENDPOINT, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+					Accept: 'application/json',
+				},
+				body: JSON.stringify({
+					email,
+					product: 'contextguard',
+					tier: tierPick.tier,
+					source: 'ide-v0.1.3',
+				}),
+				signal: controller.signal,
+			});
+
+			if (response.ok) {
+				void vscode.window.showInformationMessage(
+					`You're on the ContextGuard Pro Early Access list (${email})! We'll send your 30% Founder Discount invite soon.`
+				);
+				return true;
+			}
+
+			let detail = `HTTP ${response.status}`;
+			try {
+				const parsed: unknown = await response.json();
+				if (typeof parsed === 'object' && parsed !== null) {
+					const record = parsed as Record<string, unknown>;
+					if (typeof record.error === 'string') {
+						detail = record.error;
+					} else if (typeof record.message === 'string') {
+						detail = record.message;
+					}
+				}
+			} catch {
+				// Non-JSON response
+			}
+
+			const fallback = await vscode.window.showErrorMessage(
+				`ContextGuard: Could not submit waitlist signup (${detail}).`,
+				'Open Pricing Page'
+			);
+			if (fallback === 'Open Pricing Page') {
+				const config = vscode.workspace.getConfiguration('contextguard');
+				const checkoutUrl =
+					(config.get<string>('checkoutUrl') ?? '').trim() || DEFAULT_WAITLIST_URL;
+				await vscode.env.openExternal(vscode.Uri.parse(checkoutUrl));
+			}
+			return false;
+		} catch (error: unknown) {
+			const isAbort = error instanceof Error && error.name === 'AbortError';
+			const message = isAbort
+				? 'Request timed out. Please check your internet connection and try again.'
+				: `Could not reach the waitlist server: ${error instanceof Error ? error.message : String(error)}`;
+
+			const fallback = await vscode.window.showErrorMessage(
+				`ContextGuard: ${message}`,
+				'Open Pricing Page'
+			);
+			if (fallback === 'Open Pricing Page') {
+				const config = vscode.workspace.getConfiguration('contextguard');
+				const checkoutUrl =
+					(config.get<string>('checkoutUrl') ?? '').trim() || DEFAULT_WAITLIST_URL;
+				await vscode.env.openExternal(vscode.Uri.parse(checkoutUrl));
+			}
+			return false;
+		} finally {
+			clearTimeout(timeout);
+		}
+	}
+
 	async requirePro(featureName: string): Promise<boolean> {
 		if (await this.isPro()) {
 			return true;
@@ -217,15 +337,21 @@ export class LicenseManager {
 
 		const selection = await vscode.window.showInformationMessage(
 			`${featureName} is a ContextGuard Pro feature (€19 Personal / €39 Team — 30% Off Founder Early Access).`,
+			'Join Pro Waitlist (30% Off)',
 			'Activate License',
-			'Join Pro Early Access (30% Off)'
+			'View Pricing Page'
 		);
+
+		if (selection === 'Join Pro Waitlist (30% Off)') {
+			await this.joinProWaitlist();
+			return false;
+		}
 
 		if (selection === 'Activate License') {
 			return this.activateLicenseInteractive();
 		}
 
-		if (selection === 'Join Pro Early Access (30% Off)') {
+		if (selection === 'View Pricing Page') {
 			const config = vscode.workspace.getConfiguration('contextguard');
 			const checkoutUrl =
 				(config.get<string>('checkoutUrl') ?? '').trim() || DEFAULT_WAITLIST_URL;

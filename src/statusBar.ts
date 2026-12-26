@@ -24,7 +24,7 @@ export class TokenStatusBar implements vscode.Disposable {
 	constructor(private readonly context: vscode.ExtensionContext) {
 		this.statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
 		this.statusBarItem.name = 'ContextGuard Token Counter';
-		this.statusBarItem.command = 'contextguard.openBloatMap';
+		this.statusBarItem.command = 'contextguard.openQuickMenu';
 
 		this.disposables.push(
 			vscode.window.onDidChangeActiveTextEditor(() => {
@@ -122,7 +122,7 @@ export class TokenStatusBar implements vscode.Disposable {
 			tooltip.appendMarkdown(`- **Est. 1-read input cost:** ${costParts.join(' · ')}\n`);
 		}
 
-		tooltip.appendMarkdown('\n_Click to open the Context Bloat Map_');
+		tooltip.appendMarkdown('\n_Click to open ContextGuard Quick Menu_');
 
 		this.statusBarItem.tooltip = tooltip;
 		this.statusBarItem.show();
@@ -138,5 +138,47 @@ export class TokenStatusBar implements vscode.Disposable {
 		}
 		this.disposables.length = 0;
 		this.statusBarItem.dispose();
+	}
+}
+
+interface QuickMenuItem extends vscode.QuickPickItem {
+	commandId: string;
+}
+
+export async function openQuickMenu(): Promise<void> {
+	const items: QuickMenuItem[] = [
+		{
+			label: '$(shield) Generate .cursorignore & .claudeignore (Free)',
+			commandId: 'contextguard.generateIgnoreFiles',
+		},
+		{
+			label: '$(graph) Open Workspace Context Bloat Map (Pro)',
+			commandId: 'contextguard.openBloatMap',
+		},
+		{
+			label: '$(lock) Scan mcp.json & .env for Secrets (Pro)',
+			commandId: 'contextguard.scanMcpAndSecrets',
+		},
+		{
+			label: '$(git-compare) Estimate Git Diff Token Cost (Pro)',
+			commandId: 'contextguard.estimateGitDiffCost',
+		},
+		{
+			label: '$(sparkle) Join Pro Early Access — 30% Off (€13 one-time)',
+			commandId: 'contextguard.joinProWaitlist',
+		},
+		{
+			label: '$(key) Activate Pro License Key',
+			commandId: 'contextguard.activateLicense',
+		},
+	];
+
+	const selected = await vscode.window.showQuickPick(items, {
+		title: 'ContextGuard',
+		placeHolder: 'Select a ContextGuard action',
+	});
+
+	if (selected) {
+		await vscode.commands.executeCommand(selected.commandId);
 	}
 }
